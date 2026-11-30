@@ -1,0 +1,980 @@
+<!doctype html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Синергия — агентство недвижимости нового времени</title>
+  <meta name="description" content="Комплексная программа профессиональной и цифровой трансформации агентств недвижимости.">
+  <script src="vendor/tailwind.js"></script>
+  <script src="vendor/three.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Inter:wght@400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #f7f7f7;
+      --bg-secondary: #efefef;
+      --text-primary: #0b0b0b;
+      --text-muted: rgba(11, 11, 11, 0.62);
+      --accent: #0b0b0b;
+      --ice-blue: #a5a5a5;
+      --glass-bg: rgba(255, 255, 255, 0.78);
+      --glass-border: rgba(11, 11, 11, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Ultra-condensed brutalist display font matching Noomo Labs reference */
+    .font-display-condensed {
+      font-family: 'Anton', Impact, sans-serif;
+      letter-spacing: -0.015em;
+      text-transform: uppercase;
+    }
+
+    .font-mono-code {
+      font-family: 'Space Mono', monospace;
+    }
+
+    /* Subtle micro-dot studio canvas pattern like Noomo Labs */
+    .studio-dots {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-color: #f7f7f7;
+      background-image:
+        radial-gradient(circle at 50% 48%, rgba(255, 255, 255, 0.96) 0%, rgba(239, 239, 239, 0.72) 55%, rgba(229, 229, 229, 0.85) 100%),
+        radial-gradient(rgba(11, 11, 11, 0.12) 1px, transparent 1px);
+      background-size: 100% 100%, 14px 14px;
+    }
+
+    /* WebGL Canvas sits above background typography so glass tiles refract the giant text behind */
+    #sphere-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    /* Clean light glass cards for content sections */
+    .glass-panel {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .glass-card-hover:hover {
+      transform: translateY(-4px);
+      border-color: #0b0b0b;
+      box-shadow: 0 22px 48px -18px rgba(11, 11, 11, 0.16);
+    }
+
+    /* Solid high-contrast brutalist CTA */
+    .btn-dark {
+      background: #0b0b0b;
+      color: #ffffff;
+      font-weight: 500;
+      transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-dark:hover {
+      background: #222222;
+      transform: translateY(-1px);
+      box-shadow: 0 12px 24px -8px rgba(11, 11, 11, 0.35);
+    }
+
+    /* Hold progress bar like bottom of Noomo Labs */
+    .hold-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(11, 11, 11, 0.55);
+      background: rgba(255, 255, 255, 0.65);
+      overflow: hidden;
+      padding: 1px;
+    }
+
+    .hold-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: #0b0b0b;
+      transition: width 0.06s linear;
+    }
+
+    header, main, footer {
+      position: relative;
+      z-index: 10;
+    }
+  .contact-links{display:flex;flex-wrap:wrap;gap:.65rem}.contact-links a{padding:.7rem 1rem;border:1px solid #1114;border-radius:100px}.contact-links a:first-child{background:#111111;color:white}.faq details{border-bottom:1px solid #1113;padding:1rem 0}.faq summary{cursor:pointer;font-weight:650}.faq details p{margin-top:.65rem}.glass-panel article p+p{margin-top:.65rem}
+    #philosophy {background:radial-gradient(ellipse at 12% 29%,#d8d8d8 0%,transparent 51%),radial-gradient(ellipse at 90% 80%,#d7d7d7 0%,transparent 66%),linear-gradient(132deg,#fafafa,#f1f1f1)}
+    .team-glass {background:linear-gradient(146deg,#fff9,#fff1 52%,#f6f6f669);border:1px solid #fff;backdrop-filter:blur(5px);box-shadow:inset 0 1px 1px #fff,inset 0 -2px 3px #aeaeae5c,0 12px 28px #39393916;transition:background .3s ease,box-shadow .3s ease}
+    .team-glass:hover {background:linear-gradient(146deg,#fff9,#ebebeb45 48%,#e5e5e57d);box-shadow:inset 0 1px 2px #fff,inset 0 -2px 4px #a8a8a86b,0 13px 28px #39393923}
+    .team-glass p+p {margin-top:.65rem}
+
+    #hero {isolation:isolate}
+    body > header {position:relative;z-index:40}
+    .hero-art {position:relative;height:clamp(245px,62vw,420px);background:url("hero-city.webp") center 58% / contain no-repeat;mix-blend-mode:multiply;mask-image:radial-gradient(ellipse 67% 59% at 50% 52%,black 60%,transparent 100%)}
+    @media(min-width:1024px){.hero-art{height:clamp(380px,43vw,600px);margin-inline:-4% -6%;background-size:contain}}
+    @media(max-width:1023px){#hero .hero-art{margin-inline:-.8rem}}
+
+    .hero-jarvis{display:grid;grid-template-columns:clamp(100px,13vw,155px) minmax(0,1fr);align-items:center;gap:.65rem;margin-top:1.2rem;max-width:29rem;min-height:124px;border:1px solid #fff;border-radius:1.35rem;background:#ffffffa3;box-shadow:0 10px 28px #39393919}
+    .hero-jarvis-orb{height:clamp(104px,14vw,150px);background:radial-gradient(ellipse,#e7e7e780,transparent 68%)}
+    .hero-jarvis-orb canvas{width:100%;height:100%;display:block}
+    .hero-jarvis-content{padding:.6rem .6rem .6rem 0}.hero-jarvis h2{font-weight:700;font-size:1.15rem}.hero-jarvis p{font-size:.85rem;margin-bottom:.45rem}
+    .hero-jarvis-duration{display:inline-block;margin-left:.25rem;color:#545454;font-size:.8rem}
+    .hero-jarvis audio{max-width:100%;height:36px;margin-top:.45rem}.hero-jarvis audio.enhanced-player:not([data-started]){display:none}
+    .hero-jarvis #status:empty{display:none}
+
+.author-portrait{position:relative;isolation:isolate;overflow:hidden;background:none}
+.author-portrait img{display:block;width:100%;height:auto;transition:transform .85s cubic-bezier(.2,.65,.25,1)}
+.author-portrait:hover img{transform:scale(1.035)}
+.author-portrait::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(112deg,transparent 35%,#ffffff38 48%,transparent 64%);background-size:220% 100%;mask:url("experts-cutout.webp") center / 100% 100% no-repeat;animation:author-light 10s ease-in-out infinite}
+@keyframes author-light{0%,36%{background-position:100% 0}65%,100%{background-position:0 0}}
+@media(prefers-reduced-motion:reduce){.author-portrait img{transition:none}.author-portrait:hover img{transform:none}.author-portrait::after{animation:none;display:none}}
+</style>
+<script defer src="evolution.js?v=monochrome"></script><script defer src="jarvis-core.js"></script><link rel="stylesheet" href="benefits.css?v=responsive-2"><script defer src="events.js"></script><script defer src="benefits.js"></script><link rel="stylesheet" href="evolution.css?v=monochrome"></head>
+<body>
+
+  <!-- Light Studio Dotted Backdrop -->
+  <div class="studio-dots"></div>
+
+  <!-- 3D WebGL Layer (Transparent Refracting Glass Sphere + Photorealistic Ice-White Diamond) -->
+
+
+  <!-- Minimalist Top Navigation matching [WORK] [AGENCY] [CONTACT] style -->
+  <header class="site-header fixed top-0 left-0 right-0 z-40 px-5 sm:px-10 py-5">
+    <div class="max-w-[1440px] mx-auto flex items-center justify-between">
+      <a href="https://t.me/evolution_estate_club" class="flex items-baseline gap-1.5 group" aria-label="Эволюция риэлтора в Telegram">
+        <span class="font-display-condensed text-2xl sm:text-3xl tracking-tight text-[#0a0b0e]">Эволюция</span>
+        <span class="font-serif italic text-lg sm:text-xl text-[#0a0b0e]/75">риэлтора</span>
+      </a>
+
+      <nav aria-label="Разделы программы">
+        <a href="#program">Концепция</a><a href="#architecture">Цифровой офис</a><a href="#expert">Эксперты</a><a href="#map">Диагностика</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a class="ev-button nav-cta" href="#apply">Связаться</a>
+      </div>
+    </div>
+    <nav class="mobile-nav" aria-label="Быстрые ссылки">
+      <a href="#program">Концепция</a><a href="#architecture">Цифровой офис</a><a href="#expert">Эксперты</a><a href="#map">Диагностика</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="hero" class="relative min-h-screen flex flex-col justify-between pt-20 pb-6 px-5 sm:px-10 select-none overflow-hidden">
+      <canvas id="sphere-canvas" aria-hidden="true"></canvas>
+      <!-- Top Subtitle -->
+      <div class="max-w-[1440px] w-full mx-auto flex justify-between items-center pt-2 font-mono-code text-[11px] uppercase tracking-widest text-[#0a0b0e]/60">
+        <span>PROFI EVOLUTION × DIGITAL EVOLUTION</span>
+        <span class="hidden sm:inline" id="sphere-readout">СФЕРА: 0% РАСКРЫТИЯ</span>
+      </div>
+
+      <!-- Asymmetric Editorial Split Layout: Left Typography + Right 3D Crystal Sphere -->
+      <div class="max-w-[1440px] w-full mx-auto my-auto hero-layout grid grid-cols-1 lg:grid-cols-12 items-center gap-8 py-6">
+        <div class="hero-copy">
+          <h1 id="main-title">Синергия</h1>
+          <p class="hero-program-name">Агентство недвижимости нового времени</p>
+          <p class="hero-intro">Создаём профессиональную и цифровую архитектуру Вашего бизнеса. Комплексная программа профессиональной и цифровой трансформации агентств недвижимости.</p>
+          <p class="agency-byline">Елена Гумен × Индира Ахтямова</p><div class="offer-actions"><a href="#apply" class="ev-button">Обсудить программу</a><a href="#program" class="ev-button ev-outline">Смотреть концепцию</a></div>
+        </div>
+        <div class="hero-visual">
+          <img class="hero-duo" src="experts-cutout.webp" width="1086" height="1448" fetchpriority="high" alt="Елена Гумен в чёрном костюме и Индира Ахтямова в белом">
+        </div>
+        <div id="hero-art" class="hero-art" aria-hidden="true"><div class="hero-symbol"><img src="yin-yang-pearl.png" width="1254" height="1254" alt=""></div><div class="fallback-shell"></div></div>
+      </div>
+
+      <!-- Bottom Interactive Bar matching Noomo Labs ("ARE YOU READY..." + "CLICK AND HOLD" + progress pill) -->
+      <div class="max-w-[1440px] w-full mx-auto relative z-20 hero-sphere-controls">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-2.5">
+          <div>
+            <p class="font-display-condensed text-xl sm:text-2xl tracking-wide text-[#0a0b0e] uppercase leading-none">
+              Стеклянная сфера
+            </p>
+            <p class="text-xs sm:text-sm text-[#0a0b0e]/70 mt-1 max-w-xl">
+              Наведите курсор или удерживайте кнопку, чтобы раскрыть стеклянную оболочку.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 self-start sm:self-end">
+            <a href="#program" class="font-mono-code text-xs uppercase tracking-wider px-4 py-2 rounded-full border border-[#0a0b0e]/25 bg-white/80 hover:bg-[#0a0b0e] hover:text-white transition-colors">
+              ПРОГРАММА
+            </a>
+            <button type="button" id="hold-trigger" class="font-display-condensed text-lg sm:text-xl tracking-wider uppercase text-[#0a0b0e] hover:opacity-70 transition-opacity cursor-pointer">
+              НАЖМИТЕ И УДЕРЖИВАЙТЕ
+            </button>
+          </div>
+        </div>
+
+        <!-- Bottom Pill Bar with Sound Toggle & Hold Progress Track -->
+        <div class="flex items-center gap-3">
+          <button id="sound-toggle" type="button" class="shrink-0 flex items-center gap-2 px-3 py-1 rounded-full bg-[#0a0b0e] text-white font-mono-code text-[10px] uppercase tracking-wider" title="Звук стекла">
+            <span class="w-3.5 h-3.5 rounded-full bg-white inline-block" id="sound-dot"></span>
+            <span id="sound-label">OFF</span>
+          </button>
+
+          <div class="hold-track flex-1">
+            <div class="hold-fill" id="hold-fill"></div>
+          </div>
+
+          <button type="button" id="burst-btn" class="shrink-0 w-7 h-7 rounded-full bg-[#0a0b0e] text-white flex items-center justify-center hover:scale-105 transition-transform" title="Раскрыть стеклянную сферу">
+            <svg class="w-3.5 h-3.5" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="9"></circle><path d="M12 3a4.5 4.5 0 0 1 0 9 4.5 4.5 0 0 0 0 9"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+
+
+<section id="market" class="ev-section ev-light agency-section"><h2>Новая реальность рынка недвижимости</h2><div class="agency-copy"><p class="ev-lead">Рынок недвижимости меняется быстрее, чем привычные модели управления агентствами.</p><p>Искусственный интеллект трансформирует бизнес-процессы. Клиенты становятся более информированными. Меняются стандарты сервиса, способы привлечения покупателей и требования к профессиональным компетенциям сотрудников.</p><p>Сегодня конкурентное преимущество агентства определяется не только количеством риелторов, объектов и рекламным бюджетом.</p><p>Всё большее значение приобретают:</p><ul><li>Качество профессиональных компетенций команды.</li><li>Скорость адаптации к изменениям.</li><li>Эффективность каждого сотрудника.</li><li>Технологическая зрелость компании.</li><li>Качество клиентского сервиса.</li><li>Системность продаж.</li><li>Способность масштабировать бизнес без пропорционального увеличения расходов.</li></ul><p>В новых реалиях агентствам недвижимости необходимо пересматривать не только инструменты работы, но и саму архитектуру бизнеса.</p></div></section>
+<section id="challenges" class="ev-section ev-pearl agency-section"><h2>Вызовы современного агентства</h2><div class="agency-copy"><p class="ev-lead">Многие руководители агентств недвижимости сталкиваются с одними и теми же системными проблемами.</p><div class="agency-grid"><article class="ev-glass agency-card"><h3>Большая команда не гарантирует высокую производительность.</h3><p>Уровень профессиональных компетенций сотрудников существенно различается. Результаты компании зависят от нескольких сильных агентов.</p></article><article class="ev-glass agency-card"><h3>Большое количество заявок не гарантирует большого количества сделок.</h3><p>Клиенты теряются на этапах первого контакта, выявления потребностей, консультаций и переговоров.</p></article><article class="ev-glass agency-card"><h3>Обучение не всегда приводит к изменениям.</h3><p>Сотрудники проходят тренинги, получают знания, но продолжают работать по привычным сценариям.</p></article><article class="ev-glass agency-card"><h3>Использование нейросетей не означает цифровую трансформацию.</h3><p>Каждый сотрудник самостоятельно экспериментирует с искусственным интеллектом, используя разрозненные инструменты без единых корпоративных стандартов.</p></article><article class="ev-glass agency-card"><h3>Рост команды не всегда означает масштабирование бизнеса.</h3><p>Увеличиваются расходы, нагрузка на руководителя и количество операционных задач, но эффективность компании может оставаться на прежнем уровне.</p></article></div><p>Агентству необходима система, в которой профессиональное развитие команды и технологическое развитие бизнеса происходят одновременно.</p></div></section>
+<section id="program" class="ev-section ev-light agency-section"><h2>Метод синергии</h2><div class="agency-copy"><p class="ev-lead">Мы предлагаем комплексную трансформацию агентств недвижимости через развитие профессиональных компетенций сотрудников, внедрение искусственного интеллекта и создание единой цифровой экосистемы компании.</p><ul><li>Вместо разрозненных нейросетей — корпоративная цифровая инфраструктура.</li><li>Вместо хаотичного использования ChatGPT — команда специализированных цифровых сотрудников и AI-агентов, работающих по стандартам Вашего агентства.</li><li>Вместо отдельных тренингов по продажам — системное развитие профессиональных компетенций команды.</li><li>Вместо обучения ради обучения — внедрение новых навыков и технологий непосредственно в реальные бизнес-процессы.</li><li>Вместо зависимости от нескольких сильных агентов — формирование воспроизводимой системы профессиональной эффективности.</li></ul><p>Мы объединяем два направления развития:</p><p>PROFI EVOLUTION — эволюция профессионального мастерства команды.</p><p>DIGITAL EVOLUTION — эволюция технологических возможностей компании.</p><p>Именно на их пересечении возникает эффект синергии.</p><div class="method-layout">
+    <div id="method-choices" class="method-choices" role="group" aria-label="Шесть направлений развития агентства"></div>
+    <div id="method-detail" class="ev-glass method-detail" aria-live="polite">
+      <h3>Клиентский сервис</h3><p>Согласуйте стандарты первого контакта и консультации. Соберите рабочие шаблоны по стандартам Вашего агентства.</p>
+    </div>
+  </div></div></section>
+<section id="unity" class="ev-section ev-dark">
+  <p class="ev-kicker">PROFI EVOLUTION × DIGITAL EVOLUTION</p><h2>Философия синергии</h2>
+  <div class="unity-layout">
+    <button type="button" class="unity-art" aria-label="Переключить направление эволюции"><img src="yin-yang.png" width="874" height="664" loading="lazy" alt=""></button>
+    <div><div class="ev-toggles" role="group" aria-label="Направление эволюции">
+      <button type="button" data-unity="human" aria-pressed="true">PROFI EVOLUTION</button>
+      <button type="button" data-unity="digital" aria-pressed="false">DIGITAL EVOLUTION</button>
+    </div>
+    <div class="ev-glass unity-copy" aria-live="polite"><h3 id="unity-title">Профессиональная эволюция</h3><p id="unity-copy">Индира Ахтямова помогает развивать мастерство продаж, переговоров и клиентского сервиса.</p></div>
+    <p class="unity-principle">Инь-Ян символизирует связь профессионального мастерства команды и технологических возможностей агентства.</p></div>
+  </div>
+<div class="agency-copy unity-philosophy"><p>Технологии расширяют возможности бизнеса.</p><p>Профессиональное мастерство команды определяет эффективность их реализации.</p><p>Синергия создаёт новый масштаб компании.</p><p>Можно внедрить самые современные технологии, но не получить ожидаемого результата, если сотрудники не обладают необходимыми профессиональными компетенциями.</p><p>Можно создать сильную команду продаж, но ограничивать её потенциал устаревшими бизнес-процессами.</p><p>Мы убеждены, что развитие агентства недвижимости должно происходить одновременно на двух уровнях.</p><p>Развитие людей.</p><p>Развитие технологий.</p><p>Не одно вместо другого.</p><p>Одно усиливает другое.</p></div></section>
+<section id="tracks" class="ev-section ev-pearl agency-section"><h2>Два направления эволюции</h2><div class="agency-copy"><div class="agency-grid"><article class="ev-glass agency-card"><h3>PROFI EVOLUTION · Индира Ахтямова</h3><p>Профессиональная эволюция команды</p><p>Индира Ахтямова</p><p>Развитие профессиональных, коммуникативных и коммерческих компетенций сотрудников агентства недвижимости.</p><ul><li>Диагностика профессиональных компетенций сотрудников.</li><li>Формирование единого стандарта работы с клиентами.</li><li>Развитие мастерства продаж.</li><li>Эффективная клиентская коммуникация.</li><li>Выявление потребностей покупателей и собственников.</li><li>Структура результативной консультации.</li><li>Переговорные компетенции.</li><li>Работа с возражениями.</li><li>Аргументация профессиональной ценности услуг агентства.</li><li>Повышение эффективности первичной коммуникации.</li><li>Сокращение потерь клиентов на различных этапах воронки.</li><li>Развитие клиентоориентированного мышления.</li><li>Профессиональная адаптация сотрудников.</li><li>Формирование системы регулярного развития команды.</li></ul><p>Цель направления — формирование профессионально сильной, системно развивающейся и коммерчески эффективной команды.</p></article><article class="ev-glass agency-card"><h3>DIGITAL EVOLUTION · Елена Гумен</h3><p>Цифровая эволюция бизнеса</p><p>Елена Гумен</p><p>Создание персонализированной цифровой архитектуры агентства недвижимости через внедрение искусственного интеллекта, специализированных AI-сотрудников и современных технологических решений.</p><p>Основные направления:</p><ul><li>Аудит цифровой зрелости агентства.</li><li>Анализ бизнес-процессов.</li><li>Создание персональных цифровых кабинетов риелторов.</li><li>Формирование специализированных AI-отделов.</li><li>Создание корпоративной базы знаний.</li><li>Внедрение единых стандартов использования искусственного интеллекта.</li><li>Автоматизация повторяющихся задач.</li><li>Цифровое делегирование.</li><li>Развитие личных брендов сотрудников как источник дополнительной лидогенерации</li><li>Усиление корпоративного маркетинга.</li><li>Создание цифровой фабрики контента.</li><li>Внедрение инструментов аналитики и продаж.</li><li>Создание цифровых тренажёров.</li><li>Вайб-кодинг и разработка собственных корпоративных сервисов.</li><li>Создание управленческих дашбордов.</li><li>Формирование стратегии цифрового развития компании.</li></ul><p>Цель направления — создание технологически зрелого агентства, в котором искусственный интеллект становится частью ежедневной деятельности сотрудников и руководителей.</p></article></div></div></section>
+<section id="synergy" class="ev-section ev-dark agency-section"><h2>Как возникает эффект синергии</h2><div class="agency-copy"><div class="agency-grid"><article class="ev-glass agency-card"><h3>Привлечение клиентов</h3><p>Цифровые технологии помогают агентству привлекать клиентов.</p><p>Профессиональные компетенции команды помогают превращать обращения в сделки.</p></article><article class="ev-glass agency-card"><h3>Клиентская консультация</h3><p>Искусственный интеллект сокращает время подготовки к консультации.</p><p>Мастерство риелтора повышает качество самой консультации.</p></article><article class="ev-glass agency-card"><h3>Практика переговоров</h3><p>Цифровые тренажёры позволяют регулярно практиковать профессиональные навыки.</p><p>Бизнес-тренер формирует методологию, анализирует ошибки и помогает совершенствовать эти навыки.</p></article><article class="ev-glass agency-card"><h3>Опыт компании</h3><p>Корпоративная база знаний сохраняет опыт компании.</p><p>Система профессионального обучения помогает сотрудникам применять этот опыт на практике.</p></article></div><p>В результате каждое направление усиливает другое.</p><p>Профессионализм × Технологии = Новый масштаб бизнеса.</p></div></section>
+<section id="audience" class="ev-section ev-light agency-section"><h2>Для кого создана программа</h2><div class="agency-copy"><p class="ev-lead">Для собственников, руководителей и управляющих агентств недвижимости, которые:</p><ul><li>Хотят повысить эффективность существующей команды.</li><li>Стремятся увеличивать конверсию обращений в сделки.</li><li>Хотят уменьшить зависимость от отдельных сильных сотрудников.</li><li>Планируют системно внедрить искусственный интеллект.</li><li>Хотят сократить операционную нагрузку на команду.</li><li>Испытывают сложности с адаптацией новых агентов.</li><li>Хотят создать единые стандарты продаж и клиентского сервиса.</li><li>Стремятся сократить время выхода новых сотрудников на результат.</li><li>Хотят развивать корпоративный бренд и личные бренды риелторов.</li><li>Планируют масштабировать бизнес.</li><li>Хотят создать современную, технологически развитую компанию.</li></ul><p>Программа адаптируется под размер агентства, специализацию, структуру команды, бизнес-модель и стратегические цели руководителя.</p></div></section>
+<section id="architecture" class="ev-section ev-light agency-section"><h2>Цифровая архитектура агентства</h2><div class="agency-copy"><p class="ev-lead">Мы проектируем корпоративную цифровую экосистему, объединяющую руководителей, сотрудников, специализированные AI-инструменты и внутреннюю базу знаний компании.</p><p>В основе цифровой архитектуры — четыре уровня.</p><div class="agency-grid"><article class="ev-glass agency-card"><h3>Уровень 1. цифровой кабинет руководителя</h3><p>Инструменты управления и развития бизнеса:</p><ul><li>Мониторинг ключевых показателей.</li><li>Анализ эффективности подразделений.</li><li>Анализ профессионального развития команды.</li><li>Контроль внедрения новых инструментов.</li><li>Диагностика бизнес-процессов.</li><li>Стратегическое планирование.</li><li>Подготовка управленческих решений.</li></ul></article><article class="ev-glass agency-card"><h3>Уровень 2. корпоративные ai-отделы</h3><p>Специализированные цифровые подразделения, выполняющие определённые функции в рамках стандартов агентства.</p></article><article class="ev-glass agency-card"><h3>Уровень 3. персональные цифровые кабинеты риелторов</h3><p>Индивидуальная рабочая среда каждого сотрудника, адаптированная под его специализацию, профессиональные задачи и стандарты компании.</p></article><article class="ev-glass agency-card"><h3>Уровень 4. корпоративная база знаний</h3><p>Единое пространство профессионального опыта, методологии, регламентов, сценариев продаж и обучающих материалов агентства.</p></article></div><p>Все уровни проектируются как взаимосвязанные элементы единой системы.</p></div></section>
+<section id="philosophy" class="benefits-section city-section" aria-labelledby="city-title">
+  <div class="city-heading"><p class="ev-kicker">DIGITAL EVOLUTION</p><h2 id="city-title">Интерактивный цифровой офис</h2><p class="ev-lead">Выберите этаж и посмотрите, как может выглядеть цифровая инфраструктура агентства. Состав рабочих кабинетов и AI-отделов проектируется под задачи Вашей компании.</p></div>
+  <iframe class="city-frame" title="Интерактивный цифровой офис КОНТУР" src="cinematic/index.html?v=responsive-2" loading="lazy"></iframe>
+  <div class="city-heading">
+              <section id="jarvis" class="hero-jarvis pointer-events-auto" aria-labelledby="hero-jarvis-title">
+            <div class="hero-jarvis-orb" aria-hidden="true"><canvas id="core"></canvas></div>
+            <div class="hero-jarvis-content"><h2 id="hero-jarvis-title">Цифровой наставник</h2><p>Помогает сотрудникам ориентироваться в корпоративных стандартах, готовиться к консультациям и осваивать рабочие процессы.</p></div>
+          </section>
+
+    </div>
+</section>
+<section id="departments" class="ev-section ev-pearl agency-section"><h2>Корпоративные ai-отделы</h2><div class="agency-copy"><p class="ev-lead">В зависимости от потребностей агентства могут быть созданы следующие цифровые подразделения.</p><div class="agency-grid"><article class="ev-glass agency-card"><h3>Фабрика контента</h3><p>Цифровая фабрика контента.</p><ul><li>AI-маркетолог.</li><li>AI-фотограф.</li><li>AI-копирайтер.</li><li>SMM-специалист.</li><li>Моушен-дизайнер.</li><li>Создание рекламных материалов.</li><li>Контентные стратегии и воронки.</li></ul></article><article class="ev-glass agency-card"><h3>Лидогенератор</h3><p>Отдел привлечения клиентов.</p><ul><li>Разработка маркетинговых гипотез.</li><li>Создание лид-магнитов.</li><li>Подготовка рекламных материалов.</li><li>Анализ целевой аудитории.</li><li>Инструменты работы с существующей базой.</li><li>Развитие партнёрских каналов.</li></ul></article><article class="ev-glass agency-card"><h3>Отдел продаж</h3><p>Цифровая поддержка продаж.</p><ul><li>Подготовка к консультациям.</li><li>Анализ клиентского запроса.</li><li>Создание персонализированных предложений.</li><li>Сценарии коммуникации.</li><li>Подготовка аргументации.</li><li>Работа с типовыми возражениями.</li><li>Поддержка профессиональных переговоров.</li></ul></article><article class="ev-glass agency-card"><h3>Аналитик</h3><p>Отдел аналитики недвижимости.</p><ul><li>Сравнение объектов.</li><li>Анализ аналогов.</li><li>Подготовка рыночных обзоров.</li><li>Предварительная оценка стоимости.</li><li>Аналитические отчёты.</li><li>Инвестиционные расчёты.</li></ul></article><article class="ev-glass agency-card"><h3>Юрист</h3><p>Цифровая информационная поддержка юридических процессов.</p><ul><li>Предварительный анализ документов.</li><li>Работа с корпоративными шаблонами.</li><li>Формирование чек-листов.</li><li>Выявление вопросов, требующих внимания профильного юриста.</li></ul></article><article class="ev-glass agency-card"><h3>Цифровые тренажеры и обучение</h3><p>Цифровая поддержка развития сотрудников.</p><ul><li>Адаптация новых риелторов.</li><li>Корпоративный цифровой наставник.</li><li>Диагностика профессиональных компетенций.</li><li>AI-тренажёры.</li></ul></article></div><p>Каждый цифровой отдел создаётся с учётом реальных задач компании.</p><p>Искусственный интеллект не заменяет ответственных специалистов. Он помогает им эффективнее выполнять свою работу.</p></div></section>
+<section id="knowledge" class="ev-section ev-light agency-section"><h2>Корпоративная база знаний</h2><div class="agency-copy"><p class="ev-lead">Одна из фундаментальных составляющих агентства недвижимости нового времени.</p><p>Сегодня значительная часть профессионального опыта компании существует в головах руководителей, наставников и наиболее сильных сотрудников.</p><p>Мы помогаем структурировать этот опыт и сформировать корпоративную систему знаний.</p><p>В неё могут входить:</p><ul><li>Стандарты работы с клиентами.</li><li>Регламенты агентства.</li><li>Алгоритмы консультаций.</li><li>Сценарии продаж.</li><li>Переговорные стратегии.</li><li>База типовых возражений.</li><li>Обучающие материалы.</li><li>Шаблоны документов.</li><li>Инструкции по использованию цифровых инструментов.</li><li>Стандарты маркетинга и коммуникации.</li><li>Профессиональные кейсы.</li><li>Материалы по адаптации новых сотрудников.</li></ul><p>На основе согласованной базы знаний могут создаваться специализированные цифровые помощники, работающие по корпоративной методологии.</p><p>Таким образом, профессиональный опыт перестаёт быть исключительно индивидуальным ресурсом и становится частью интеллектуального капитала компании.</p></div></section>
+<section id="tools" class="ev-section ev-dark agency-section"><h2>Интерактивные инструменты</h2><div class="agency-copy"><p class="ev-lead">Интерактивные образовательные инструменты для сотрудников и руководителей агентств недвижимости.</p><div class="agency-grid"><article class="ev-glass agency-card"><h3>Индекс профессионального мастерства</h3><p>Оценка ключевых профессиональных компетенций риелторов и определение направлений развития.</p></article><article class="ev-glass agency-card"><h3>Детектор потерянных сделок</h3><p>Анализ этапов клиентской воронки, на которых компания потенциально теряет обращения и доход.</p></article><article class="ev-glass agency-card"><h3>Искусство диалога</h3><p>Цифровой тренажёр переговоров, позволяющий сотрудникам практиковать навыки клиентской коммуникации.</p></article><article class="ev-glass agency-card"><h3>Время жить</h3><p>Калькулятор потенциального высвобождения рабочего времени благодаря цифровому делегированию.</p></article><article class="ev-glass agency-card"><h3>Цена одного процента</h3><p>Моделирование влияния изменения конверсии на количество сделок и выручку агентства.</p></article><article class="ev-glass agency-card"><h3>Архитектор результата</h3><p>Декомпозиция финансовых и коммерческих целей компании до показателей подразделений и отдельных сотрудников.</p></article><article class="ev-glass agency-card"><h3>Цифровой наставник</h3><p>Инструмент поддержки сотрудников в процессе адаптации, обучения и выполнения профессиональных задач на основе корпоративной базы знаний.</p></article></div><p>Состав сервисов определяется индивидуально для каждого агентства.</p></div></section>
+<section id="cabinet" class="ev-section ev-light agency-section"><h2>Персональный цифровой кабинет риелтора</h2><div class="agency-copy"><p class="ev-lead">Каждый сотрудник получает рабочую среду, адаптированную под его задачи и стандарты компании.</p><p>Внутри цифрового кабинета могут находиться:</p><ul><li>Персональный контент-менеджер.</li><li>Цифровой маркетолог.</li><li>Аналитик недвижимости.</li><li>Помощник по работе с объявлениями.</li><li>Юридический информационный помощник.</li><li>Наставник по корпоративным стандартам.</li><li>Тренажёр переговоров.</li><li>Архитектор личного бренда.</li><li>Помощник по подготовке клиентских консультаций.</li><li>Доступ к корпоративной базе знаний.</li></ul><p>Сотруднику не нужно самостоятельно искать десятки различных нейросетей и каждый раз объяснять им специфику своей работы.</p><p>Он получает структурированную цифровую среду, которая помогает решать профессиональные задачи.</p></div></section>
+<section id="changes" class="ev-section ev-pearl agency-section"><h2>Что меняется в агентстве</h2><div class="agency-copy"><div class="agency-grid"><article class="ev-glass agency-card"><h3>Для руководителя</h3><p>Руководитель получает возможность развивать компанию более системно.</p><ul><li>Не просто нанимать новых сотрудников, а повышать эффективность существующей команды.</li><li>Не просто увеличивать рекламный бюджет, а анализировать качество обработки обращений.</li><li>Не просто организовывать тренинги, а выстраивать систему развития профессиональных компетенций.</li><li>Не просто подключать нейросети, а создавать единую цифровую инфраструктуру.</li><li>Не просто контролировать сотрудников, а формировать стандарты, по которым команда может работать самостоятельно.</li></ul><p>Цель трансформации — создать условия для снижения зависимости бизнеса от постоянного личного участия руководителя в операционных процессах.</p></article><article class="ev-glass agency-card"><h3>Для сотрудников</h3><p>Каждый риелтор получает новые возможности профессионального развития.</p><ul><li>Понимает собственные сильные стороны и точки роста.</li><li>Осваивает современные стандарты продаж.</li><li>Развивает переговорные компетенции.</li><li>Учится эффективнее работать с клиентами.</li><li>Получает доступ к персональным цифровым помощникам.</li><li>Сокращает время выполнения повторяющихся задач.</li><li>Развивает личный бренд.</li><li>Получает возможность регулярно тренировать профессиональные навыки.</li><li>Использует корпоративные знания в повседневной работе.</li></ul><p>В результате сотрудник становится более самостоятельным, профессионально подготовленным и технологически оснащённым.</p></article></div></div></section>
+<section id="expert" class="ev-section ev-pearl agency-section"><h2>Эксперты программы</h2><div class="agency-copy"><div class="experts-layout"><figure class="author-portrait"><img src="experts-cutout.webp" width="1086" height="1448" alt="Елена Гумен и Индира Ахтямова" loading="lazy"></figure><div class="agency-experts"><article class="ev-glass agency-card"><h3>Елена Гумен</h3><p>DIGITAL EVOLUTION</p><p>Предприниматель, действующий риелтор, инвест-брокер, эксперт по внедрению искусственного интеллекта в сферу недвижимости.</p><ul><li>Более 25 лет предпринимательского опыта.</li><li>Опыт работы в десяти и более бизнес-нишах.</li><li>Высшее экономическое образование.</li><li>Более 150 сделок с недвижимостью.</li><li>Максимальный результат — 16 сделок за месяц.</li><li>До 80% сделок проходят дистанционно.</li><li>Президент Evolution Estate Club.</li><li>Создатель концепции персонального цифрового офиса риелтора.</li></ul><p>Направление ответственности:</p><p>Проектирование цифровой архитектуры агентства, внедрение искусственного интеллекта, создание специализированных AI-сотрудников, цифровых кабинетов, корпоративных сервисов и инструментов автоматизации бизнеса.</p><div class="agency-contacts"><a class="ev-button" href="https://t.me/Elena_Gumen">Написать Елене в Telegram</a><a class="ev-button ev-outline" href="https://t.me/evolution_estate_club">Канал «Эволюция риелтора»</a><a class="agency-phone" href="tel:+79089641945">+7 908 964-19-45</a></div></article><article class="ev-glass agency-card"><h3>Индира Ахтямова</h3><p>PROFI EVOLUTION</p><p>Сертифицированный бизнес-тренер, НЛП-мастер, эксперт по профессиональному развитию специалистов сферы недвижимости.</p><ul><li>Шесть лет опыта работы бизнес-тренером.</li><li>Более 3 000 проведённых тренингов для агентов, руководителей и команд.</li><li>Опыт создания системы обучения и адаптации риелторов.</li><li>Опыт работы HR-директором агентства недвижимости «Альтера».</li><li>Спикер Форума риелторов Гильдии риелторов Республики Татарстан.</li><li>Спикер XVIII Уральского форума недвижимости.</li></ul><p>Направление ответственности:</p><p>Развитие профессиональных компетенций команды, формирование стандартов клиентской коммуникации, мастерство продаж, переговоры, результативные консультации и развитие системы корпоративного обучения.</p><div class="agency-contacts"><a class="ev-button" href="https://t.me/indira_aht">Написать Индире в Telegram</a><a class="ev-button ev-outline" href="https://t.me/indira_ahtiamova">Telegram-канал Индиры</a><a class="agency-phone" href="tel:+79869175376">+7 986 917-53-76</a></div></article></div></div></div></section>
+<section id="result" class="ev-section ev-light agency-section"><h2>Главный результат</h2><div class="agency-copy"><p class="ev-lead">Мы создаём условия для формирования агентства недвижимости, в котором:</p><ul><li>Люди обладают современными профессиональными компетенциями.</li><li>Искусственный интеллект встроен в ежедневные бизнес-процессы.</li><li>Профессиональные знания становятся корпоративным капиталом.</li><li>Продажи строятся на единых стандартах.</li><li>Сотрудники регулярно развивают свои навыки.</li><li>Технологии помогают сокращать операционную нагрузку.</li><li>Руководитель располагает инструментами системного развития компании.</li></ul><p>Наша задача — помочь агентству перейти от отдельных улучшений к комплексной архитектуре бизнеса нового времени.</p></div></section>
+<section id="map" class="ev-section ev-dark">
+  <h2>Точка А Вашего агентства</h2>
+  <p class="ev-lead">Оцените шесть направлений по шкале от 1 до 5. Карта покажет сильные стороны агентства и поможет определить первые темы для стратегической консультации.</p>
+  <form id="map-form">
+    <div id="map-questions" class="ev-grid map-grid"></div>
+    <label class="map-situation">Что сейчас происходит в Вашем агентстве?
+      <textarea name="situation" rows="3" maxlength="400" placeholder="Например, агентство получает много обращений, но часть клиентов теряется до консультации."></textarea>
+    </label>
+    <button class="ev-button ev-white" type="submit">Показать карту агентства</button>
+  </form>
+  <div id="map-result" class="ev-glass map-result" hidden tabindex="-1" aria-live="polite"></div>
+</section>
+<section id="apply" class="ev-section ev-dark agency-section"><h2>Обсудите задачи Вашего агентства</h2><div class="agency-copy"><div class="final-layout"><div><p class="ev-lead">Запишитесь на стратегическую консультацию, чтобы определить возможности профессиональной и цифровой трансформации Вашего агентства недвижимости.</p><div class="agency-final-links"><article class="ev-glass agency-card"><h3>Елена Гумен</h3><div class="agency-contacts"><a class="ev-button" href="https://t.me/Elena_Gumen">Написать Елене в Telegram</a><a class="ev-button ev-outline" href="https://t.me/evolution_estate_club">Канал «Эволюция риелтора»</a><a class="agency-phone" href="tel:+79089641945">+7 908 964-19-45</a></div></article><article class="ev-glass agency-card"><h3>Индира Ахтямова</h3><div class="agency-contacts"><a class="ev-button" href="https://t.me/indira_aht">Написать Индире в Telegram</a><a class="ev-button ev-outline" href="https://t.me/indira_ahtiamova">Telegram-канал Индиры</a><a class="agency-phone" href="tel:+79869175376">+7 986 917-53-76</a></div></article></div></div><form id="application" class="ev-glass application">
+      <h3>Стратегическая консультация</h3>
+      <p>Обсудим Ваше агентство, сильные стороны команды и задачи цифрового внедрения.</p>
+      <label>Ваше имя<input name="name" autocomplete="name" required maxlength="80"></label>
+      <label>Над чем хотите поработать?<textarea name="goal" rows="3" maxlength="450" placeholder="Например, создать единый стандарт обработки входящих обращений."></textarea></label>
+      <label id="share-map" hidden class="check-line"><input type="checkbox" name="map"> Добавить приоритеты из карты агентства</label>
+      <button class="ev-button ev-white" type="submit">Продолжить в Telegram</button>
+      <p id="application-status" role="status">В Telegram откроется чат с Еленой и черновик сообщения.</p>
+      </form></div></div></section></main>
+  <footer class="py-10 px-5 sm:px-10 bg-white border-t border-black/10 relative z-10">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 font-mono-code text-xs text-black/65">
+      <span>© 2026 «СИНЕРГИЯ»</span>
+      <div class="flex items-center gap-6">
+        <a href="#hero" class="hover:text-black transition-colors">Наверх</a>
+        <a href="#apply" data-consultation="footer" class="hover:text-black transition-colors">Связаться</a>
+      </div>
+    </div>
+  <div style="max-width:90rem;margin:1rem auto 0;padding-top:1rem;border-top:1px solid #77819544;font-size:.92rem;line-height:1.6">
+  <strong>ИП Гумен Елена Леонидовна</strong><br>
+  ИНН 253400673187 · ОГРНИП 324237500462927<br>
+  <a href="privacy.html" style="text-decoration:underline">Политика обработки персональных данных</a>
+</div></footer>
+
+  <script>
+    let audioCtx = null;
+    let soundEnabled = false;
+    let lastChimeTime = 0;
+
+    function playCrystalChime(intensity = 0.5) {
+      if (!soundEnabled || !audioCtx) return;
+      const now = performance.now();
+      if (now - lastChimeTime < 140) return;
+      lastChimeTime = now;
+
+      const freqs = [587.33, 659.25, 783.99, 987.77, 1174.66, 1318.51];
+      const freq = freqs[Math.floor(Math.random() * freqs.length)];
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(Math.min(0.045, 0.018 * intensity), audioCtx.currentTime + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.65);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.68);
+    }
+
+    document.getElementById('sound-toggle').addEventListener('click', function() {
+      soundEnabled = !soundEnabled;
+      if (soundEnabled && !audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      const label = document.getElementById('sound-label');
+      const dot = document.getElementById('sound-dot');
+      if (label) label.textContent = soundEnabled ? 'ON' : 'OFF';
+      if (dot) {
+        dot.style.backgroundColor = soundEnabled ? '#38bdf8' : '#ffffff';
+      }
+      if (soundEnabled) playCrystalChime(1.0);
+    });
+
+    // Pure white-silver studio environment texture with subtle architectural skyline refraction
+    function createStudioBackdropTexture() {
+      const c = document.createElement('canvas');
+      c.width = 1024;
+      c.height = 1024;
+      const ctx = c.getContext('2d');
+
+      const grad = ctx.createRadialGradient(512, 512, 40, 512, 512, 560);
+      grad.addColorStop(0, '#ffffff');
+      grad.addColorStop(0.55, '#f6f9ff');
+      grad.addColorStop(1, '#eaf1fc');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, c.width, c.height);
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.minFilter = THREE.LinearFilter;
+      tex.magFilter = THREE.LinearFilter;
+      return tex;
+    }
+
+    // Exact Tolkowsky Round Brilliant Cut (57 Facets, wide bright table & crisp crown/pavilion)
+
+    function createCurvedGlassShellShards(radius, thickness) {
+      const shells = [];
+      const latBands = 6;
+      const lonCounts = [8, 12, 14, 14, 12, 8];
+      const latGap = 0.028;
+      const lonGap = 0.028;
+
+      for (let b = 0; b < latBands; b++) {
+        const theta0 = (b / latBands) * Math.PI + latGap;
+        const theta1 = ((b + 1) / latBands) * Math.PI - latGap;
+        const nLon = lonCounts[b];
+
+        for (let s = 0; s < nLon; s++) {
+          const phi0 = (s / nLon) * Math.PI * 2 + lonGap;
+          const phi1 = ((s + 1) / nLon) * Math.PI * 2 - lonGap;
+
+          const thetaMid = (theta0 + theta1) * 0.5;
+          const phiMid = (phi0 + phi1) * 0.5;
+          const center = new THREE.Vector3(
+            radius * Math.sin(thetaMid) * Math.cos(phiMid),
+            radius * Math.cos(thetaMid),
+            radius * Math.sin(thetaMid) * Math.sin(phiMid)
+          );
+
+          const segU = 6;
+          const segV = 4;
+          const rOut = radius + thickness * 0.5;
+          const rIn = radius - thickness * 0.5;
+
+          const positions = [];
+          const normals = [];
+          const isEdge = []; // 1.0 on beveled glass edges, 0.0 on main clear face
+
+          const pointOnSphere = (r, th, ph) => new THREE.Vector3(
+            r * Math.sin(th) * Math.cos(ph),
+            r * Math.cos(th),
+            r * Math.sin(th) * Math.sin(ph)
+          );
+
+          const pushQuad = (p00, p10, p11, p01, n00, n10, n11, n01, edgeFlag) => {
+            const tri1 = [p00, p10, p11];
+            const nTri1 = [n00, n10, n11];
+            const tri2 = [p00, p11, p01];
+            const nTri2 = [n00, n11, n01];
+
+            [tri1, tri2].forEach((tri, tIdx) => {
+              const nArr = tIdx === 0 ? nTri1 : nTri2;
+              for (let k = 0; k < 3; k++) {
+                positions.push(tri[k].x - center.x, tri[k].y - center.y, tri[k].z - center.z);
+                normals.push(nArr[k].x, nArr[k].y, nArr[k].z);
+                isEdge.push(edgeFlag);
+              }
+            });
+          };
+
+          for (let iv = 0; iv < segV; iv++) {
+            const v0 = iv / segV;
+            const v1 = (iv + 1) / segV;
+            const thA = theta0 + (theta1 - theta0) * v0;
+            const thB = theta0 + (theta1 - theta0) * v1;
+
+            for (let iu = 0; iu < segU; iu++) {
+              const u0 = iu / segU;
+              const u1 = (iu + 1) / segU;
+              const phA = phi0 + (phi1 - phi0) * u0;
+              const phB = phi0 + (phi1 - phi0) * u1;
+
+              const n00 = pointOnSphere(1, thA, phA);
+              const n10 = pointOnSphere(1, thA, phB);
+              const n11 = pointOnSphere(1, thB, phB);
+              const n01 = pointOnSphere(1, thB, phA);
+
+              // Outer face
+              pushQuad(
+                pointOnSphere(rOut, thA, phA),
+                pointOnSphere(rOut, thA, phB),
+                pointOnSphere(rOut, thB, phB),
+                pointOnSphere(rOut, thB, phA),
+                n00, n10, n11, n01, 0.0
+              );
+
+              // Inner face
+              pushQuad(
+                pointOnSphere(rIn, thA, phB),
+                pointOnSphere(rIn, thA, phA),
+                pointOnSphere(rIn, thB, phA),
+                pointOnSphere(rIn, thB, phB),
+                n10.clone().negate(), n00.clone().negate(), n01.clone().negate(), n11.clone().negate(), 0.0
+              );
+            }
+          }
+
+          // Thick beveled perimeter walls (catch light & chromatic dispersion like thick crystal glass)
+          for (let iu = 0; iu < segU; iu++) {
+            const phA = phi0 + (phi1 - phi0) * (iu / segU);
+            const phB = phi0 + (phi1 - phi0) * ((iu + 1) / segU);
+
+            const nTop = new THREE.Vector3(-Math.cos(theta0) * Math.cos((phA + phB) * 0.5), Math.sin(theta0), -Math.cos(theta0) * Math.sin((phA + phB) * 0.5)).normalize();
+            pushQuad(
+              pointOnSphere(rIn, theta0, phA),
+              pointOnSphere(rIn, theta0, phB),
+              pointOnSphere(rOut, theta0, phB),
+              pointOnSphere(rOut, theta0, phA),
+              nTop, nTop, nTop, nTop, 1.0
+            );
+
+            const nBot = nTop.clone().negate();
+            pushQuad(
+              pointOnSphere(rOut, theta1, phA),
+              pointOnSphere(rOut, theta1, phB),
+              pointOnSphere(rIn, theta1, phB),
+              pointOnSphere(rIn, theta1, phA),
+              nBot, nBot, nBot, nBot, 1.0
+            );
+          }
+
+          for (let iv = 0; iv < segV; iv++) {
+            const thA = theta0 + (theta1 - theta0) * (iv / segV);
+            const thB = theta0 + (theta1 - theta0) * ((iv + 1) / segV);
+
+            const nLeft = new THREE.Vector3(Math.sin(phi0), 0, -Math.cos(phi0)).normalize();
+            pushQuad(
+              pointOnSphere(rOut, thA, phi0),
+              pointOnSphere(rOut, thB, phi0),
+              pointOnSphere(rIn, thB, phi0),
+              pointOnSphere(rIn, thA, phi0),
+              nLeft, nLeft, nLeft, nLeft, 1.0
+            );
+
+            const nRight = new THREE.Vector3(-Math.sin(phi1), 0, Math.cos(phi1)).normalize();
+            pushQuad(
+              pointOnSphere(rIn, thA, phi1),
+              pointOnSphere(rIn, thB, phi1),
+              pointOnSphere(rOut, thB, phi1),
+              pointOnSphere(rOut, thA, phi1),
+              nRight, nRight, nRight, nRight, 1.0
+            );
+          }
+
+          const geom = new THREE.BufferGeometry();
+          geom.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+          geom.setAttribute('normal', new THREE.Float32BufferAttribute(normals, 3));
+          geom.setAttribute('aIsEdge', new THREE.Float32BufferAttribute(isEdge, 1));
+
+          shells.push({
+            geom,
+            center,
+            outDir: center.clone().normalize(),
+            rotAxis: new THREE.Vector3(Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5).normalize()
+          });
+        }
+      }
+
+      return shells;
+    }
+
+    function initSphereWebGL() {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.querySelector('.hero-sphere-controls').hidden = true;
+        document.getElementById('sphere-readout').hidden = true;
+        return;
+      }
+      if (typeof THREE === 'undefined') { initSphereFallback(); return; }
+      const canvas = document.getElementById('sphere-canvas');
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'default' });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, innerWidth < 768 ? 1.15 : 1.6));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(35, window.innerWidth / window.innerHeight, 0.1, 100);
+      camera.position.set(0, 0.12, 7.2);
+      camera.lookAt(0, -0.02, 0);
+
+      const rootGroup = new THREE.Group();
+      scene.add(rootGroup);
+
+      // 1. Inner Yin–Yang symbol
+      const symbolGroup = new THREE.Group();
+      symbolGroup.scale.setScalar(0.68);
+      rootGroup.add(symbolGroup);
+
+      // 2. Outer Ultra-Transparent Refracting Glass Sphere (matching Noomo Labs)
+      const glassSphereGroup = new THREE.Group();
+      rootGroup.add(glassSphereGroup);
+
+      // Keep the glass shards inside the sphere’s own layout area.
+      const heroArt = document.getElementById('hero-art');
+      const artRay = new THREE.Vector3();
+      function updateRootLayout() {
+        const bounds = heroArt.getBoundingClientRect();
+        const inset = [
+          bounds.top, innerWidth - bounds.right, innerHeight - bounds.bottom, bounds.left
+        ].map(value => Math.max(0, value));
+        canvas.style.clipPath = `inset(${inset.map(value => value + 'px').join(' ')})`;
+        const x = (bounds.left + bounds.width / 2) / window.innerWidth * 2 - 1;
+        const y = 1 - (bounds.top + bounds.height / 2) / window.innerHeight * 2;
+        artRay.set(x, y, .5).unproject(camera).sub(camera.position);
+        const distance = -camera.position.z / artRay.z;
+        rootGroup.position.copy(camera.position).addScaledVector(artRay, distance);
+        rootGroup.scale.setScalar(Math.min(bounds.width, bounds.height) / window.innerHeight * .88);
+        rootGroup.visible = bounds.bottom > 0 && bounds.top < window.innerHeight;
+      }
+
+      const studioBackdropTex = createStudioBackdropTexture();
+      const sparkleAnchors = Array.from({length: 18}, (_, index) => {
+        const angle = index / 18 * Math.PI * 2;
+        const normal = new THREE.Vector3(Math.cos(angle), Math.sin(angle), 0.18).normalize();
+        return {normal, pos: normal.clone().multiplyScalar(1.1)};
+      });
+
+      const sharedVertexShader = `
+        attribute float aIsEdge;
+        varying vec3 vWorldNormal;
+        varying vec3 vWorldPos;
+        varying vec4 vClipPos;
+        varying float vIsEdge;
+        void main() {
+          vIsEdge = aIsEdge;
+          vec4 worldPos = modelMatrix * vec4(position, 1.0);
+          vWorldPos = worldPos.xyz;
+          vWorldNormal = normalize(mat3(modelMatrix) * normal);
+          vClipPos = projectionMatrix * viewMatrix * worldPos;
+          gl_Position = vClipPos;
+        }
+      `;
+
+      const image = new Image();
+      image.onload = () => {
+        const map = new THREE.Texture(image);
+        map.needsUpdate = true;
+        map.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+        const face = new THREE.MeshBasicMaterial({
+          map, transparent: true, alphaTest: .015, side: THREE.DoubleSide
+        });
+        symbolGroup.add(new THREE.Mesh(new THREE.PlaneGeometry(2.24, 2.24), face));
+        document.getElementById('hero').classList.add('sphere-ready');
+      };
+      image.src = 'yin-yang-pearl.png';
+
+      // Soft contact shadow directly underneath the symbol on the white studio floor
+      const shadowCanvas = document.createElement('canvas');
+      shadowCanvas.width = 256;
+      shadowCanvas.height = 256;
+      const sCtx = shadowCanvas.getContext('2d');
+      const sGrad = sCtx.createRadialGradient(128, 128, 8, 128, 128, 120);
+      sGrad.addColorStop(0, 'rgba(15, 23, 42, 0.22)');
+      sGrad.addColorStop(0.45, 'rgba(15, 23, 42, 0.07)');
+      sGrad.addColorStop(1, 'rgba(15, 23, 42, 0.0)');
+      sCtx.fillStyle = sGrad;
+      sCtx.fillRect(0, 0, 256, 256);
+      const shadowPlane = new THREE.Mesh(
+        new THREE.PlaneGeometry(2.6, 2.6),
+        new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(shadowCanvas), transparent: true, depthWrite: false })
+      );
+      shadowPlane.rotation.x = -Math.PI / 2;
+      shadowPlane.position.y = -1.24;
+      symbolGroup.add(shadowPlane);
+
+      // Ultra-Transparent Refracting Glass Sphere Material (Noomo Labs crystal clear glass tiles!)
+      const glassCityMap = new THREE.TextureLoader().load('hero-city.webp', () => {
+        glassShellUniforms.uCityReady.value = 1;
+      });
+      const glassShellUniforms = {
+        uTime: { value: 0 },
+        uBackdrop: { value: studioBackdropTex },
+        uCity: { value: glassCityMap },
+        uCityReady: { value: 0 },
+        uCityBounds: { value: new THREE.Vector4() }
+      };
+
+      const glassShellMat = new THREE.ShaderMaterial({
+        uniforms: glassShellUniforms,
+        vertexShader: sharedVertexShader,
+        fragmentShader: `
+          uniform float uTime;
+          uniform sampler2D uBackdrop;
+          uniform sampler2D uCity;
+          uniform vec4 uCityBounds;
+          uniform float uCityReady;
+          vec3 sampleBackground(vec2 uv) {
+            vec2 city = (uv-uCityBounds.xy)/max(uCityBounds.zw,vec2(.001));
+            vec2 bounds = smoothstep(vec2(0.),vec2(.08),city) * (1.-smoothstep(vec2(.92),vec2(1.),city));
+            vec3 studio = texture2D(uBackdrop,uv).rgb;
+            float neutral = dot(studio,vec3(.2126,.7152,.0722));
+            return mix(vec3(neutral),texture2D(uCity,clamp(city,0.,1.)).rgb,bounds.x*bounds.y*uCityReady);
+          }
+
+          varying vec3 vWorldNormal;
+          varying vec3 vWorldPos;
+          varying vec4 vClipPos;
+          varying float vIsEdge;
+
+          void main() {
+            vec3 N = normalize(vWorldNormal);
+            vec3 V = normalize(cameraPosition - vWorldPos);
+            float NdotV = abs(dot(N, V));
+
+            // Screen UV of this glass tile + optical refraction offset based on curved normal
+            vec2 screenUV = (vClipPos.xy / vClipPos.w) * 0.5 + 0.5;
+            vec3 viewNormal = normalize(mat3(viewMatrix) * N);
+
+            // Subtle chromatic optical shift across the clear glass pane
+            float iorShift = 0.018 + vIsEdge * 0.02;
+            vec2 uvR = clamp(screenUV - viewNormal.xy * (iorShift * 1.08), 0.01, 0.99);
+            vec2 uvG = clamp(screenUV - viewNormal.xy * iorShift, 0.01, 0.99);
+            vec2 uvB = clamp(screenUV - viewNormal.xy * (iorShift * 0.92), 0.01, 0.99);
+
+            vec3 refractedScene = vec3(
+              sampleBackground(uvR).r,
+              sampleBackground(uvG).g,
+              sampleBackground(uvB).b
+            );
+
+            // Clean Fresnel edge definition without any dark/black reflections
+            float fresnel = pow(1.0 - NdotV, 3.0);
+
+            // Delicate rainbow dispersion shimmer along thin beveled glass edges
+            float prismPhase = NdotV * 6.0 + vWorldPos.y * 2.0 + vWorldPos.x * 1.4;
+            vec3 prism = 0.72 + 0.28 * cos(6.28318 * (prismPhase + vec3(0.0, 0.33, 0.67)));
+
+            // Studio white softbox highlights on glass curvature
+            vec3 L1 = normalize(vec3(2.2, 4.4, 3.5));
+            vec3 L2 = normalize(vec3(-3.0, 2.5, 2.8));
+            float spec1 = pow(max(dot(N, normalize(L1 + V)), 0.0), 160.0) * 1.3;
+            float spec2 = pow(max(dot(N, normalize(L2 + V)), 0.0), 95.0) * 0.75;
+
+            // Pure, crystal-clear light glass tiles
+            vec3 col = mix(refractedScene, vec3(0.99, 0.985, 0.98), 0.06);
+            col = mix(col, vec3(0.21,0.23,0.26), fresnel * 0.29);
+            col = mix(col, prism, (vIsEdge * 0.10 + fresnel * 0.045));
+            col += vec3(spec1 + spec2);
+
+            float alpha = clamp(
+              0.08 + fresnel * 0.40 + vIsEdge * 0.54 + (spec1 + spec2) * 0.70,
+              0.08,
+              0.87
+            );
+
+            gl_FragColor = vec4(col, alpha);
+          }
+        `,
+        transparent: true,
+        side: THREE.DoubleSide,
+        depthWrite: false
+      });
+
+      const rawShells = createCurvedGlassShellShards(1.76, 0.026);
+      const glassShards = rawShells.map((s, idx) => {
+        const mesh = new THREE.Mesh(s.geom, glassShellMat);
+        mesh.position.copy(s.center);
+        glassSphereGroup.add(mesh);
+
+        const jitter = new THREE.Vector3(
+          (Math.random() - 0.5) * 0.36,
+          (Math.random() - 0.5) * 0.36,
+          (Math.random() - 0.5) * 0.36
+        );
+
+        return {
+          mesh,
+          basePos: s.center.clone(),
+          outDir: s.outDir.clone().add(jitter).normalize(),
+          rotAxis: s.rotAxis,
+          currentDisp: 0,
+          velDisp: 0,
+          phase: idx * 0.31,
+          weight: 0.82 + Math.random() * 0.38
+        };
+      });
+
+      // Subtle crisp white-silver glints on the symbol rim
+      const glintCount = sparkleAnchors.length;
+      const gPos = new Float32Array(glintCount * 3);
+      const gIntensity = new Float32Array(glintCount);
+      for (let i = 0; i < glintCount; i++) {
+        gPos[i * 3] = sparkleAnchors[i].pos.x;
+        gPos[i * 3 + 1] = sparkleAnchors[i].pos.y;
+        gPos[i * 3 + 2] = sparkleAnchors[i].pos.z;
+      }
+      const glintGeom = new THREE.BufferGeometry();
+      glintGeom.setAttribute('position', new THREE.BufferAttribute(gPos, 3));
+      const glintIntensityAttr = new THREE.BufferAttribute(gIntensity, 1);
+      glintGeom.setAttribute('aIntensity', glintIntensityAttr);
+
+      const glintMat = new THREE.ShaderMaterial({
+        transparent: true,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+        vertexShader: `
+          attribute float aIntensity;
+          varying float vIntensity;
+          void main() {
+            vIntensity = aIntensity;
+            vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
+            gl_PointSize = (18.0 + aIntensity * 58.0) * (5.5 / -mvPosition.z);
+            gl_Position = projectionMatrix * mvPosition;
+          }
+        `,
+        fragmentShader: `
+          varying float vIntensity;
+          void main() {
+            if (vIntensity < 0.05) discard;
+            vec2 uv = gl_PointCoord - vec2(0.5);
+            float d = length(uv);
+            float core = exp(-d * 14.0);
+            float spikeH = exp(-abs(uv.y) * 52.0) * exp(-abs(uv.x) * 4.5);
+            float spikeV = exp(-abs(uv.x) * 52.0) * exp(-abs(uv.y) * 4.5);
+            float flare = (core + spikeH + spikeV) * vIntensity;
+            gl_FragColor = vec4(vec3(0.95, 0.98, 1.0) * flare, clamp(flare, 0.0, 0.95));
+          }
+        `
+      });
+      symbolGroup.add(new THREE.Points(glintGeom, glintMat));
+
+      // Interaction state: Mouse proximity + Click-and-Hold progress bar (like Noomo Labs)
+      const mouse = new THREE.Vector2(99, 99);
+      const smoothMouse = new THREE.Vector2(0, 0);
+      let cursorSpeed = 0;
+      let lastMouse = new THREE.Vector2(0, 0);
+      let isHoveringCenter = false;
+      let isHolding = false;
+      let holdProgress = 0; // 0..1
+      let burstPulse = 0;
+
+      const updatePointer = (clientX, clientY) => {
+        const nx = (clientX / window.innerWidth) * 2 - 1;
+        const ny = -(clientY / window.innerHeight) * 2 + 1;
+        const dx = nx - lastMouse.x;
+        const dy = ny - lastMouse.y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        cursorSpeed = Math.min(1.5, cursorSpeed + dist * 4.2);
+        lastMouse.set(nx, ny);
+        mouse.set(nx, ny);
+        const bounds = heroArt.getBoundingClientRect();
+        const radius = Math.min(bounds.width, bounds.height) * .37;
+        isHoveringCenter = Math.hypot(clientX - bounds.left - bounds.width / 2, clientY - bounds.top - bounds.height / 2) < radius;
+        if (dist > 0.035 && isHoveringCenter) {
+          playCrystalChime(dist * 7);
+        }
+      };
+
+      window.addEventListener('mousemove', (e) => updatePointer(e.clientX, e.clientY), { passive: true });
+      window.addEventListener('touchmove', (e) => {
+        if (e.touches[0]) updatePointer(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+
+      const heroEl = document.getElementById('hero');
+      const holdTrigger = document.getElementById('hold-trigger');
+      const holdFill = document.getElementById('hold-fill');
+
+      const startHold = (e) => {
+        if (e.target.closest('a, input, #sound-toggle')) return;
+        isHolding = true;
+        playCrystalChime(0.9);
+      };
+      const endHold = () => {
+        isHolding = false;
+      };
+
+      heroEl.addEventListener('mousedown', startHold);
+      heroEl.addEventListener('touchstart', startHold, { passive: true });
+      holdTrigger.addEventListener('mousedown', startHold);
+      holdTrigger.addEventListener('touchstart', startHold, { passive: true });
+      window.addEventListener('mouseup', endHold);
+      window.addEventListener('touchend', endHold);
+      window.addEventListener('touchcancel', endHold);
+      window.addEventListener('blur', endHold);
+      holdTrigger.addEventListener('keydown', event => {
+        if (event.key === ' ' || event.key === 'Enter') {
+          event.preventDefault();
+          if (!event.repeat) startHold(event);
+        }
+      });
+      holdTrigger.addEventListener('keyup', endHold);
+
+      document.getElementById('burst-btn').addEventListener('click', () => {
+        burstPulse = burstPulse > 0.3 ? 0 : 1.65;
+        playCrystalChime(1.0);
+      });
+
+      window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        updateRootLayout();
+      });
+
+      const readoutEl = document.getElementById('sphere-readout');
+      const clock = new THREE.Clock();
+      const tmpNormal = new THREE.Vector3();
+      const tmpWorldShard = new THREE.Vector3();
+      let wasVisible = false;
+      const lightDirA = new THREE.Vector3(0.45, 0.65, 0.62).normalize();
+      const lightDirB = new THREE.Vector3(-0.55, 0.5, 0.66).normalize();
+
+      function animate() {
+        requestAnimationFrame(animate);
+        const dt = Math.min(clock.getDelta(), 0.05);
+        const t = clock.elapsedTime;
+        updateRootLayout();
+        if (!rootGroup.visible && !wasVisible) return;
+        wasVisible = rootGroup.visible;
+
+        cursorSpeed *= Math.pow(0.08, dt);
+        burstPulse *= Math.pow(0.32, dt);
+
+        if (isHolding) {
+          holdProgress = Math.min(1, holdProgress + dt * 0.75);
+        } else {
+          holdProgress = Math.max(0, holdProgress - dt * 1.15);
+        }
+        if (holdFill) holdFill.style.width = `${Math.round(holdProgress * 100)}%`;
+
+        smoothMouse.x += ((mouse.x > 10 ? 0 : mouse.x) - smoothMouse.x) * 0.06;
+        smoothMouse.y += ((mouse.y > 10 ? 0 : mouse.y) - smoothMouse.y) * 0.06;
+
+        if (glassShellUniforms.uCityReady.value) {
+          const bounds = heroArt.getBoundingClientRect();
+          const ratio = glassCityMap.image.width / glassCityMap.image.height;
+          const width = Math.min(bounds.width, bounds.height * ratio);
+          const height = width / ratio;
+          glassShellUniforms.uCityBounds.value.set(
+            (bounds.left + (bounds.width-width)*.5)/innerWidth,
+            1-(bounds.top+(bounds.height-height)*.58+height)/innerHeight,
+            width/innerWidth,height/innerHeight);
+        }
+
+        // The Yin–Yang symbol rotates smoothly inside the transparent glass sphere
+        symbolGroup.rotation.y = t * 0.34 + smoothMouse.x * 0.5;
+        symbolGroup.rotation.x = 0.24 + Math.sin(t * 0.45) * 0.05 - smoothMouse.y * 0.3;
+
+        // Outer segmented glass sphere counter-rotates and tracks cursor
+        glassSphereGroup.rotation.y = -t * 0.14 + smoothMouse.x * 0.65;
+        glassSphereGroup.rotation.x = Math.sin(t * 0.32) * 0.1 - smoothMouse.y * 0.42;
+        glassSphereGroup.updateMatrixWorld();
+
+        const centerProx = isHoveringCenter ? 0.35 : 0.0;
+        const globalTarget = Math.min(2.1, cursorSpeed * 0.9 + centerProx + holdProgress * 1.65 + burstPulse);
+
+        let avgDisp = 0;
+        for (let i = 0; i < glassShards.length; i++) {
+          const s = glassShards[i];
+
+          tmpWorldShard.copy(s.basePos).applyMatrix4(glassSphereGroup.matrixWorld);
+          const screenProj = tmpWorldShard.project(camera);
+          const distToCursor = mouse.x < 10 ? Math.hypot(screenProj.x - mouse.x, screenProj.y - mouse.y) : 99;
+          const localCursorPush = Math.max(0, 1.0 - distToCursor / 0.52) * 0.95;
+
+          const wave = Math.sin(t * 2.0 + s.phase) * 0.06 * globalTarget;
+          const target = Math.max(0, (globalTarget + localCursorPush + wave) * s.weight);
+
+          const force = (target - s.currentDisp) * 26.0;
+          s.velDisp = (s.velDisp + force * dt) * Math.pow(0.06, dt);
+          s.currentDisp = Math.max(0, s.currentDisp + s.velDisp * dt);
+
+          // Leave clearance around the glass even at full expansion.
+          const offset = Math.min(.45, s.currentDisp * .45);
+          s.mesh.position.copy(s.basePos).addScaledVector(s.outDir, offset);
+          s.mesh.setRotationFromAxisAngle(s.rotAxis, s.currentDisp * 1.35);
+          avgDisp += s.currentDisp;
+        }
+        avgDisp /= glassShards.length;
+
+        const q = symbolGroup.quaternion;
+        for (let i = 0; i < sparkleAnchors.length; i++) {
+          tmpNormal.copy(sparkleAnchors[i].normal).applyQuaternion(q);
+          const flashA = Math.pow(Math.max(0, tmpNormal.dot(lightDirA)), 28.0);
+          const flashB = Math.pow(Math.max(0, tmpNormal.dot(lightDirB)), 24.0);
+          const shimmer = 0.5 + 0.5 * Math.sin(t * 4.2 + i * 2.1);
+          gIntensity[i] = Math.min(1.0, (flashA * 1.2 + flashB * 0.9) * shimmer);
+        }
+        glintIntensityAttr.needsUpdate = true;
+
+        glassShellUniforms.uTime.value = t;
+
+        const pct = Math.min(100, Math.round(avgDisp * 65));
+        if (readoutEl) readoutEl.textContent = `СФЕРА: ${pct}% РАСКРЫТИЯ`;
+
+        renderer.render(scene, camera);
+      }
+
+      animate();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      try { initSphereWebGL(); }
+      catch { initSphereFallback(); }
+    });
+  </script>
+</body>
+</html>
