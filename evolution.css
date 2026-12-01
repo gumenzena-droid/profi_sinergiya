@@ -200,12 +200,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 
 /* Monochrome photography, animations and the interactive office. */
 #sphere-canvas, .hero-symbol img, .unity-art img, .hero-jarvis-orb canvas,
-.city-frame, #hero .hero-duo, .author-portrait img {
+.city-frame {
   filter: grayscale(1);
 }
 #hero .hero-duo {
   border-radius: 0;
-  filter: grayscale(1) drop-shadow(0 16px 20px #0002);
+  filter: drop-shadow(0 16px 20px #0002);
 }
 #hero {background:radial-gradient(ellipse at 72% 42%, #e8e8e8 0%, #fafafa 60%, #fff 86%)}
 .ev-pearl, #philosophy {background:linear-gradient(135deg,#fff,#ededed)}
