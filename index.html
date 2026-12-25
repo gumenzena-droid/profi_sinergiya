@@ -1220,6 +1220,16 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .synergy-terms__details div{min-width:0;border:1px solid #ffffff36;border-radius:1.15rem;background:#ffffff08;padding:clamp(.85rem,2.5vw,2rem)}
 .synergy-terms__details dt{color:#ccc;font-size:1rem;margin-bottom:.5rem}
 .synergy-terms__details dd{margin:0;color:#fff;font-size:clamp(1.45rem,4.15vw,3.85rem);font-weight:760;line-height:1.1;letter-spacing:-.053em}
+.synergy-pricing{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem;margin:0 0 .65rem}
+.synergy-price{min-width:0;padding:clamp(1rem,3vw,2.2rem);border:1px solid #ffffff36;border-radius:1.15rem;background:#ffffff08;color:#fff}
+.synergy-price h3{font-size:clamp(2rem,5vw,4.3rem);line-height:1.04;letter-spacing:-.06em;margin:.8rem 0 .55rem;white-space:nowrap}
+.synergy-price p{color:inherit;opacity:.85;margin:.35rem 0 .7rem;line-height:1.4}
+.synergy-price__badge{font-size:.72rem;letter-spacing:.1em;font-weight:750;display:block}
+.synergy-price strong{font-size:1rem}
+.synergy-price--active{background:linear-gradient(135deg,#f7f7f5,#c8cbce);color:#141414;border-color:#fff;box-shadow:0 8px 30px #0003}
+.synergy-price--expired{opacity:.65}
+.synergy-pricing__note{font-size:.9rem;color:#ccc;margin:.65rem 0 1.5rem}
+@media(max-width:680px){.synergy-pricing{grid-template-columns:minmax(0,1fr)}.synergy-price h3{font-size:clamp(2.2rem,9vw,3.1rem)}}
 .synergy-terms__document{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.82fr);gap:clamp(1.2rem,5vw,5rem);align-items:center;padding:clamp(1rem,3vw,2.8rem);border:1px solid #ffffff24;background:#ffffff08;border-radius:1.2rem}
 .synergy-terms__document h3{font-size:clamp(1.55rem,3vw,2.8rem);letter-spacing:-.04em}
 .synergy-terms__document figure{margin:0}
@@ -2068,17 +2078,52 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   <p class="ev-kicker">УСЛОВИЯ УЧАСТИЯ</p>
   <h2 id="program-terms-title">Когда начинается «Синергия»</h2>
   <dl class="synergy-terms__details">
-    <div><dt>Старт</dt><dd><time datetime="2027-02-01">1 февраля</time></dd></div>
+    <div><dt>Старт</dt><dd><time datetime="2027-01-20">20 января</time></dd></div>
     <div><dt>Срок обучения</dt><dd>8 недель</dd></div>
-    <div><dt>Стоимость</dt><dd>45&nbsp;000&nbsp;₽</dd></div>
+    <div><dt>Текущая стоимость</dt><dd id="synergy-current-price">39&nbsp;900&nbsp;₽</dd></div>
   </dl>
+  <div class="synergy-pricing" id="synergy-pricing" aria-label="Стоимость участия">
+    <article class="synergy-price synergy-price--early" id="synergy-price-early">
+      <span class="synergy-price__badge" id="synergy-early-badge">РАННЕЕ БРОНИРОВАНИЕ</span>
+      <h3>39&nbsp;900&nbsp;₽</h3>
+      <p>При оплате до <time datetime="2027-01-10">10 января 2027 года</time> включительно</p>
+      <strong>Выгода 10&nbsp;100&nbsp;₽</strong>
+    </article>
+    <article class="synergy-price" id="synergy-price-standard">
+      <span class="synergy-price__badge">СТАНДАРТНАЯ СТОИМОСТЬ</span>
+      <h3>50&nbsp;000&nbsp;₽</h3>
+      <p>С <time datetime="2027-01-11">11 января 2027 года</time></p>
+      <strong>Стоимость полной программы</strong>
+    </article>
+  </div>
+  <p class="synergy-pricing__note">Специальная цена действует до 10 января включительно, по московскому времени.</p>
+  <script>
+  (() => {
+    const cutoff = Date.parse('2027-01-11T00:00:00+03:00');
+    const current = document.getElementById('synergy-current-price');
+    const early = document.getElementById('synergy-price-early');
+    const standard = document.getElementById('synergy-price-standard');
+    const badge = document.getElementById('synergy-early-badge');
+    const refresh = () => {
+      const discount = Date.now() < cutoff;
+      current.textContent = discount ? '39 900 ₽' : '50 000 ₽';
+      early.classList.toggle('synergy-price--active', discount);
+      standard.classList.toggle('synergy-price--active', !discount);
+      early.classList.toggle('synergy-price--expired', !discount);
+      badge.textContent = discount ? 'РАННЕЕ БРОНИРОВАНИЕ' : 'ПРЕДЛОЖЕНИЕ ЗАВЕРШЕНО';
+    };
+    refresh();
+    window.addEventListener('pageshow', refresh);
+    window.setInterval(refresh, 1000);
+  })();
+  </script>
   <div class="synergy-terms__document">
     <div>
       <h3>Свидетельство о профильном образовании</h3>
       <p class="ev-lead">По окончании программы предусмотрена выдача свидетельства. Порядок выдачи и наличие сведений о документе на Госуслугах уточняйте у организаторов.</p>
       <div class="synergy-terms__pay">
         <button class="pay-primary" type="button" disabled aria-describedby="synergy-pay-status">Оплатить</button>
-        <small id="synergy-pay-status">Ссылка на оплату через ЮKassa появится здесь.</small>
+        <small id="synergy-pay-status">Оплата через ЮKassa пока не подключена.</small>
         <p>После оплаты отправьте чек <a href="https://t.me/Elena_Gumen">Елене Гумен в личные сообщения Telegram</a>.</p>
       </div>
       <div class="synergy-terms__actions">
