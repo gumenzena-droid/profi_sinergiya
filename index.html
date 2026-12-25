@@ -1257,6 +1257,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .synergy-terms__pay small{font-size:.9rem;color:#c3c3c3}
 .synergy-terms__pay p{margin:0;color:#ececec;font-size:1rem;line-height:1.5}
 .synergy-terms__pay a{color:#fff;text-decoration:underline;text-underline-offset:.16em}
+.synergy-terms__pay a.pay-primary{color:#111;text-decoration:none;box-sizing:border-box;cursor:pointer}
+.synergy-terms__pay a.pay-primary:hover{background:#fff;box-shadow:0 0 20px #ffffff36}
+.synergy-terms__pay a.pay-primary:focus-visible{outline:3px solid #fff;outline-offset:4px}
 .synergy-cert__visual{position:relative;padding:0 15% 11% 0}
 .synergy-cert__visual .synergy-cert__cover{position:absolute;right:0;bottom:0;width:39%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:50% 76%;border:2px solid #f5f4f0;border-radius:.62rem;box-shadow:0 8px 20px #0008;transform:rotate(4deg);display:block}
 .synergy-terms__document figcaption{max-width:60ch}
@@ -2111,8 +2114,17 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
       standard.classList.toggle('synergy-price--active', !discount);
       early.classList.toggle('synergy-price--expired', !discount);
       badge.textContent = discount ? 'РАННЕЕ БРОНИРОВАНИЕ' : 'ПРЕДЛОЖЕНИЕ ЗАВЕРШЕНО';
+      const pay = document.getElementById('synergy-pay-link');
+      if (pay) {
+        pay.href = discount ? 'https://yookassa.ru/my/i/ay5bnA8VTl79/l' : 'https://yookassa.ru/my/i/ay5cTZuNlgq4/l';
+        pay.textContent = discount ? 'Оплатить 39 900 ₽' : 'Оплатить 50 000 ₽';
+      }
     };
     refresh();
+    document.addEventListener('DOMContentLoaded', () => {
+      refresh();
+      document.getElementById('synergy-pay-link')?.addEventListener('click', refresh);
+    }, {once:true});
     window.addEventListener('pageshow', refresh);
     window.setInterval(refresh, 1000);
   })();
@@ -2122,8 +2134,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
       <h3>Свидетельство о профильном образовании</h3>
       <p class="ev-lead">По окончании программы предусмотрена выдача свидетельства. Порядок выдачи и наличие сведений о документе на Госуслугах уточняйте у организаторов.</p>
       <div class="synergy-terms__pay">
-        <button class="pay-primary" type="button" disabled aria-describedby="synergy-pay-status">Оплатить</button>
-        <small id="synergy-pay-status">Оплата через ЮKassa пока не подключена.</small>
+        <a class="pay-primary" id="synergy-pay-link" href="https://yookassa.ru/my/i/ay5bnA8VTl79/l" aria-describedby="synergy-pay-status" rel="noopener">Оплатить 39 900 ₽</a>
+        <small id="synergy-pay-status">Безопасная оплата на странице ЮKassa. Получатель: ИП Гумен Елена Леонидовна.</small>
         <p>После оплаты отправьте чек <a href="https://t.me/Elena_Gumen">Елене Гумен в личные сообщения Telegram</a>.</p>
       </div>
       <div class="synergy-terms__actions">
