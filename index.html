@@ -1265,6 +1265,30 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .synergy-terms__document figcaption{max-width:60ch}
 @media(max-width:680px){.synergy-cert__visual{max-width:500px;margin-inline:auto}.synergy-terms__pay{max-width:none}}
 </style>
+<style>
+#synergy-reviews{background:radial-gradient(ellipse at 10% 5%,#343638 0%,#191a1c 42%,#090a0b 100%);color:#fafafa;padding-block:clamp(3rem,7vw,6.5rem)}
+#synergy-reviews .ev-kicker{color:#c2c5ca}#synergy-reviews h2{color:#fff;margin-bottom:.8rem}#synergy-reviews .sy-review-intro{max-width:50rem;color:#ddd;font-size:clamp(1rem,2.1vw,1.25rem);line-height:1.6;margin:0 0 2rem}
+#synergy-reviews .sy-review-nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin:0 0 1rem;color:#d5d7da;font-size:.85rem}
+#synergy-reviews .sy-review-controls{display:flex;gap:.65rem}#synergy-reviews .sy-review-arrow{display:grid;place-items:center;width:46px;height:46px;border:1px solid #ffffff45;border-radius:50%;color:#fff;background:#ffffff0e;font-size:1.45rem;line-height:1;cursor:pointer;transition:background .18s ease,border-color .18s ease}
+#synergy-reviews .sy-review-arrow:hover,#synergy-reviews .sy-review-arrow:focus-visible{background:#fff;color:#111;border-color:#fff}
+#synergy-reviews .sy-review-track{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;padding:.2rem .2rem 1rem;scrollbar-width:thin;scrollbar-color:#8a8c91 #252629}
+#synergy-reviews .sy-review-card{flex:0 0 calc((100% - 2rem)/3);min-width:0;scroll-snap-align:start;margin:0;border:1px solid #ffffff2f;border-radius:20px;background:linear-gradient(145deg,#ffffff16,#ffffff06);box-shadow:0 10px 30px #0003;overflow:hidden}
+#synergy-reviews .sy-review-open{display:flex;flex-direction:column;align-items:stretch;height:100%;padding:.75rem;gap:.6rem;color:#f0f0f0;text-decoration:none;cursor:zoom-in;outline-offset:-4px}
+#synergy-reviews .sy-review-open img{display:block;width:100%;height:clamp(355px,42vw,490px);object-fit:contain;object-position:center;background:#1f1f20;border-radius:13px}
+#synergy-reviews .sy-review-label{display:flex;justify-content:space-between;align-items:center;padding:.7rem .5rem .3rem;font-size:.84rem;color:#e8e8e8;letter-spacing:.02em}
+#synergy-reviews .sy-review-open:hover .sy-review-label{color:#fff;text-decoration:underline}
+#synergy-reviews .sy-review-page{font-variant-numeric:tabular-nums;font-size:.9rem;letter-spacing:.1em}
+#synergy-reviews .sy-review-dialog{position:fixed;inset:0;margin:auto;width:min(92vw,900px);height:min(92dvh,1100px);max-width:100%;border:1px solid #fff3;border-radius:20px;background:#121315;color:#fff;padding:0;overflow:hidden;box-shadow:0 20px 90px #0008}
+#synergy-reviews .sy-review-dialog::backdrop{background:#000d;backdrop-filter:blur(8px)}
+#synergy-reviews .sy-review-dialog[open]{display:flex;flex-direction:column}
+#synergy-reviews .sy-review-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.7rem 1rem;border-bottom:1px solid #fff3;flex:none}
+#synergy-reviews .sy-review-dialog-body{overflow:auto;flex:1;min-height:0;background:#202020;text-align:center;padding:1rem}
+#synergy-reviews .sy-review-dialog-body img{display:block;max-width:100%;height:auto;width:auto;margin:auto}
+#synergy-reviews .sy-review-dialog-close{font-size:1.3rem;border:1px solid #fff3;background:#fff1;color:#fff;border-radius:50%;width:42px;height:42px;cursor:pointer}
+@media(max-width:920px){#synergy-reviews .sy-review-card{flex-basis:calc((100% - 1rem)/2)}}
+@media(max-width:590px){#synergy-reviews .sy-review-card{flex-basis:91%}#synergy-reviews .sy-review-open img{height:min(66dvh,535px);min-height:320px}#synergy-reviews .sy-review-dialog-body{padding:.4rem}#synergy-reviews .sy-review-arrow{width:42px;height:42px}}
+@media(prefers-reduced-motion:reduce){#synergy-reviews .sy-review-track{scroll-behavior:auto}#synergy-reviews .sy-review-arrow{transition:none}}
+</style>
 </head>
 <body>
 
@@ -2174,6 +2198,33 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
       <button class="ev-button ev-white" type="submit">Продолжить в Telegram</button>
       <p id="application-status" role="status">В Telegram откроется чат с Еленой и черновик сообщения.</p>
       </form></div></div></section>
+<section id="synergy-reviews" class="ev-section ev-dark" aria-labelledby="synergy-reviews-title">
+ <p class="ev-kicker">РЕАЛЬНЫЕ ИСТОРИИ · ОБУЧЕНИЕ</p>
+ <h2 id="synergy-reviews-title">Отзывы участников</h2>
+ <p class="sy-review-intro">Что говорят участники обучающих программ Елены Гумен. Их личный опыт, открытия и впечатления.</p>
+ <div class="sy-review-nav"><span>Листайте и открывайте отзывы</span><div class="sy-review-controls"><button class="sy-review-arrow" id="sy-review-prev" type="button" aria-label="Предыдущий отзыв">←</button><button class="sy-review-arrow" id="sy-review-next" type="button" aria-label="Следующий отзыв">→</button></div></div>
+ <div class="sy-review-track" id="sy-review-track" tabindex="0" aria-label="Карусель отзывов"><figure class="sy-review-card"><a class="sy-review-open" href="./synergy-review-01.webp" target="_blank" rel="noopener" aria-label="Увеличить отзыв 1"><img src="./synergy-review-01.webp" loading="lazy" decoding="async" alt="Отзыв участника 1 об обучении у Елены Гумен"><span class="sy-review-label">Читать отзыв <span aria-hidden="true">↗</span></span></a></figure>
+<figure class="sy-review-card"><a class="sy-review-open" href="./synergy-review-02.webp" target="_blank" rel="noopener" aria-label="Увеличить отзыв 2"><img src="./synergy-review-02.webp" loading="lazy" decoding="async" alt="Отзыв участника 2 об обучении у Елены Гумен"><span class="sy-review-label">Читать отзыв <span aria-hidden="true">↗</span></span></a></figure>
+<figure class="sy-review-card"><a class="sy-review-open" href="./synergy-review-03.webp" target="_blank" rel="noopener" aria-label="Увеличить отзыв 3"><img src="./synergy-review-03.webp" loading="lazy" decoding="async" alt="Отзыв участника 3 об обучении у Елены Гумен"><span class="sy-review-label">Читать отзыв <span aria-hidden="true">↗</span></span></a></figure>
+<figure class="sy-review-card"><a class="sy-review-open" href="./synergy-review-04.webp" target="_blank" rel="noopener" aria-label="Увеличить отзыв 4"><img src="./synergy-review-04.webp" loading="lazy" decoding="async" alt="Отзыв участника 4 об обучении у Елены Гумен"><span class="sy-review-label">Читать отзыв <span aria-hidden="true">↗</span></span></a></figure>
+<figure class="sy-review-card"><a class="sy-review-open" href="./synergy-review-05.webp" target="_blank" rel="noopener" aria-label="Увеличить отзыв 5"><img src="./synergy-review-05.webp" loading="lazy" decoding="async" alt="Отзыв участника 5 об обучении у Елены Гумен"><span class="sy-review-label">Читать отзыв <span aria-hidden="true">↗</span></span></a></figure>
+<figure class="sy-review-card"><a class="sy-review-open" href="./synergy-review-06.webp" target="_blank" rel="noopener" aria-label="Увеличить отзыв 6"><img src="./synergy-review-06.webp" loading="lazy" decoding="async" alt="Отзыв участника 6 об обучении у Елены Гумен"><span class="sy-review-label">Читать отзыв <span aria-hidden="true">↗</span></span></a></figure>
+<figure class="sy-review-card"><a class="sy-review-open" href="./synergy-review-07.webp" target="_blank" rel="noopener" aria-label="Увеличить отзыв 7"><img src="./synergy-review-07.webp" loading="lazy" decoding="async" alt="Отзыв участника 7 об обучении у Елены Гумен"><span class="sy-review-label">Читать отзыв <span aria-hidden="true">↗</span></span></a></figure>
+<figure class="sy-review-card"><a class="sy-review-open" href="./synergy-review-08.webp" target="_blank" rel="noopener" aria-label="Увеличить отзыв 8"><img src="./synergy-review-08.webp" loading="lazy" decoding="async" alt="Отзыв участника 8 об обучении у Елены Гумен"><span class="sy-review-label">Читать отзыв <span aria-hidden="true">↗</span></span></a></figure>
+<figure class="sy-review-card"><a class="sy-review-open" href="./synergy-review-09.webp" target="_blank" rel="noopener" aria-label="Увеличить отзыв 9"><img src="./synergy-review-09.webp" loading="lazy" decoding="async" alt="Отзыв участника 9 об обучении у Елены Гумен"><span class="sy-review-label">Читать отзыв <span aria-hidden="true">↗</span></span></a></figure></div>
+ <div class="sy-review-page" id="sy-review-page" aria-live="polite">01 / 09</div>
+ <dialog class="sy-review-dialog" id="sy-review-dialog" aria-label="Просмотр отзыва"><div class="sy-review-dialog-head"><button type="button" class="sy-review-arrow" id="sy-review-modal-prev" aria-label="Предыдущий отзыв">←</button><span id="sy-review-modal-count" aria-live="polite"></span><button type="button" class="sy-review-arrow" id="sy-review-modal-next" aria-label="Следующий отзыв">→</button><button type="button" class="sy-review-dialog-close" id="sy-review-close" aria-label="Закрыть">×</button></div><div class="sy-review-dialog-body" id="sy-review-modal-body"><img id="sy-review-modal-image" alt=""></div></dialog>
+ <script>
+ (()=>{const section=document.getElementById('synergy-reviews');if(!section)return;const track=section.querySelector('#sy-review-track'),cards=[...track.querySelectorAll('.sy-review-card')],links=[...track.querySelectorAll('.sy-review-open')],count=section.querySelector('#sy-review-page'),modal=section.querySelector('#sy-review-dialog'),img=section.querySelector('#sy-review-modal-image'),mcount=section.querySelector('#sy-review-modal-count'),body=section.querySelector('#sy-review-modal-body');const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;let idx=0,midx=0,last=null;
+ const text=(n)=>String(n+1).padStart(2,'0')+' / '+String(cards.length).padStart(2,'0');const wrap=n=>(n+cards.length)%cards.length;
+ function go(i){idx=wrap(i);track.scrollTo({left:cards[idx].offsetLeft-cards[0].offsetLeft,behavior:reduced?'auto':'smooth'});count.textContent=text(idx)}
+ function sync(){const x=track.scrollLeft;let nearest=0,best=Infinity;for(let i=0;i<cards.length;i++){const d=Math.abs(cards[i].offsetLeft-cards[0].offsetLeft-x);if(d<best){best=d;nearest=i}}idx=nearest;count.textContent=text(idx)}
+ track.addEventListener('scroll',sync,{passive:true});section.querySelector('#sy-review-prev').addEventListener('click',()=>go(idx-1));section.querySelector('#sy-review-next').addEventListener('click',()=>{const atEnd=track.scrollLeft>=track.scrollWidth-track.clientWidth-4;go(atEnd?0:idx+1)});
+ function show(i){midx=wrap(i);img.src=links[midx].href;img.alt=links[midx].querySelector('img').alt;mcount.textContent=text(midx);body.scrollTop=0}
+ links.forEach((a,i)=>a.addEventListener('click',e=>{if(typeof modal.showModal!=='function')return;e.preventDefault();last=a;show(i);modal.showModal()}));section.querySelector('#sy-review-modal-prev').addEventListener('click',()=>show(midx-1));section.querySelector('#sy-review-modal-next').addEventListener('click',()=>show(midx+1));section.querySelector('#sy-review-close').addEventListener('click',()=>modal.close());modal.addEventListener('click',e=>{if(e.target===modal)modal.close()});modal.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();show(midx+1)}if(e.key==='ArrowLeft'){e.preventDefault();show(midx-1)}});modal.addEventListener('close',()=>{if(last)last.focus({preventScroll:true})});
+ })();
+ </script>
+</section>
 </main>
   <footer class="py-10 px-5 sm:px-10 bg-white border-t border-black/10 relative z-10">
     <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 font-mono-code text-xs text-black/65">
